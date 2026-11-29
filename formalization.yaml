@@ -27,7 +27,7 @@ sources:
     type: "paper"
     location: "https://arxiv.org/abs/2604.18485"
     relationship: "independently-proves"
-    note: "Proves the main theorem (Hell 2008 / Sierksma r=3, d=2), including the general-position limit reduction from Section 3, via an oriented-area case analysis for generic configurations."
+    note: "Soberón's paper proves the main theorem (Hell 2008 / Sierksma r=3, d=2) via a Tukey-depth case classification for generic configurations together with the compactness limit reduction in Section 3. This Lean formalization independently proves the same theorem using an oriented-area sign case analysis for generic configurations and compact barycentric coordinates for the limit step (see fidelity.divergences)."
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Tverberg's theorem with constraints"
