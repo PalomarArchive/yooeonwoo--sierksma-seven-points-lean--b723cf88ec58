@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SierksmaSevenPoints.sierksma_seven_points",
+    "SierksmaSevenPoints.sierksma_seven_points_set"
+  ],
+  "definition_names": [
+    "SierksmaSevenPoints.Point",
+    "SierksmaSevenPoints.IsThreePartition",
+    "SierksmaSevenPoints.IsTverbergPartition",
+    "SierksmaSevenPoints.tverbergPartitions"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

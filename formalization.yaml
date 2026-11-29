@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sierksma's conjecture for seven points in the plane"
+  description: >-
+    Every labelled planar configuration of seven points admits at least four
+    unordered partitions into three blocks with a common point in their real
+    convex hulls. The statement includes coincident points and the corresponding
+    specialization to a seven-element set.
+  authors:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  responsible_maintainers:
+    - name: "Eonwoo Yoo"
+      github: "yooeonwoo"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["52A35"]
+
+sources:
+  - title: "An elementary proof of Sierksma's conjecture for seven points in the plane"
+    authors: ["Pablo Soberón"]
+    id: "arxiv:2604.18485"
+    type: "paper"
+    location: "https://arxiv.org/abs/2604.18485"
+    relationship: "independently-proves"
+    note: "Proves the main theorem (Hell 2008 / Sierksma r=3, d=2), including the general-position limit reduction from Section 3, via an oriented-area case analysis for generic configurations."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Tverberg's theorem with constraints"
+    authors: ["Stephan Hell"]
+    id: "doi:10.1016/j.jcta.2008.02.007"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.jcta.2008.02.007"
+    relationship: "background"
+    note: "The 2008 proof of the four-partition lower bound."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A generalization of Radon's theorem"
+    authors: ["Helge Tverberg"]
+    id: "doi:10.1112/jlms/s1-41.1.123"
+    type: "paper"
+    location: "https://doi.org/10.1112/jlms/s1-41.1.123"
+    relationship: "background"
+    note: "The 1966 existence theorem for partitions into sets with intersecting convex hulls."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Both compared theorems are proved in Solution. The four definitions use
+    labelled points, unordered blocks and Mathlib convex hulls. The only
+    placeholders in the project are the two challenge statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gpt-6.2-astra"]
+      framework: "Codex in Orca, Lean 4 and Mathlib"
+      tool_setup: "Lean and Mathlib v4.35.0-rc2 with a Python standard-library proof generator."
+      prompting_notes: "The maintainer supplied the paper, the labelled statement and project conventions."
+  notes: "The Python search emits ordinary Lean terms. The kernel verifies every case of the finite calculation."
+
+fidelity:
+  divergences: >-
+    The statements agree with the paper and extend to configurations with
+    repeated coordinates. The generic-case proof enumerates oriented-area
+    signs and compares line intersections. It is an alternative to the paper's
+    classification by Tukey depth. Compact barycentric coordinates implement
+    the limiting argument for arbitrary configurations.
+
+review:
+  status: "self-assessed"
+  notes: "Local mechanical verification. Independent registry review is separate."
+
+alignment:
+  namespace: "SierksmaSevenPoints"
+  statements:
+    - source: "Soberón, main theorem (Hell 2008)"
+      lean: "SierksmaSevenPoints.sierksma_seven_points"
+      module: "Solution"
+      status: "proved"
+      note: "Applies also to configurations with repeated points."
+    - source: "Soberón, main theorem for a set of seven points"
+      lean: "SierksmaSevenPoints.sierksma_seven_points_set"
+      module: "Solution"
+      status: "proved"
+      note: "Uses the equivalence between a seven-element finite set and Fin 7."
+
+acknowledgements: "The proof uses Lean 4, Mathlib and the source paper supplied by the maintainer."
+
